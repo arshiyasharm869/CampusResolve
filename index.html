@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in · CampusResolve</title>
+  <meta name="description" content="CampusResolve – Academic Query Resolution Portal. Your campus concerns. One clear resolution.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2040%2040%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%231e3a8a%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%234338ca%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%2240%22%20height=%2240%22%20rx=%2211%22%20fill=%22url(%23g)%22/%3E%3Cpath%20d=%22M11%2013.5a3%203%200%200%201%203-3h12a3%203%200%200%201%203%203v9a3%203%200%200%201-3%203h-6.5L14%2030v-4.5a3%203%200%200%201-3-3z%22%20fill=%22none%22%20stroke=%22%23fff%22%20stroke-width=%222.2%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22m15.8%2018.2%202.9%202.9%205.5-5.6%22%20fill=%22none%22%20stroke=%22%2393c5fd%22%20stroke-width=%222.4%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3C/svg%3E" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
+</head>
+<body>
+  <!-- The page you are on is drawn into this box by script.js -->
+  <div id="app"></div>
+
+  <!-- ===== All pages of the website (shown one at a time) ===== -->
+<template id="tpl-index">
+  <button type="button" class="icon-btn theme-btn theme-float" data-theme-toggle aria-label="Switch theme"></button>
+
+  <main class="login-layout">
+    <!-- Left: brand story -->
+    <section class="login-brand" aria-label="About CampusResolve">
+      <div class="login-brand-inner">
+        <div class="brand brand-light">
+          <img class="logo" src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2040%2040%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%231e3a8a%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%234338ca%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%2240%22%20height=%2240%22%20rx=%2211%22%20fill=%22url(%23g)%22/%3E%3Cpath%20d=%22M11%2013.5a3%203%200%200%201%203-3h12a3%203%200%200%201%203%203v9a3%203%200%200%201-3%203h-6.5L14%2030v-4.5a3%203%200%200%201-3-3z%22%20fill=%22none%22%20stroke=%22%23fff%22%20stroke-width=%222.2%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22m15.8%2018.2%202.9%202.9%205.5-5.6%22%20fill=%22none%22%20stroke=%22%2393c5fd%22%20stroke-width=%222.4%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3C/svg%3E" alt="">
+          <span class="brand-text">CampusResolve<small>Academic Query Resolution Portal</small></span>
+        </div>
+
+        <div class="login-pitch">
+          <span class="eyebrow">One portal for every office</span>
+          <h1>Your campus concerns.<br><span>One clear resolution.</span></h1>
+          <p>Raise academic, exam, fee, hostel and IT queries online. See which department is handling them, follow every step, and get notified the moment something changes.</p>
+        </div>
+
+        <!-- A small illustration of a tracked query, built with HTML -->
+        <div class="preview-card" aria-hidden="true">
+          <div class="preview-head">
+            <span class="preview-id">CR-2026-0008</span>
+            <span class="preview-status">In Progress</span>
+          </div>
+          <strong>Internal assessment marks missing</strong>
+          <span class="preview-dept">Examination Department · updated 2 hours ago</span>
+          <div class="preview-track">
+            <span class="done"></span><span class="done"></span><span></span>
+          </div>
+          <div class="preview-steps"><span>Pending</span><span>In Progress</span><span>Resolved</span></div>
+        </div>
+
+        <ul class="login-points">
+          <li><span>1</span>Submit a query in under two minutes</li>
+          <li><span>2</span>Track it from Pending to Resolved</li>
+          <li><span>3</span>Talk to the department in one thread</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Right: sign-in form -->
+    <section class="login-panel">
+      <div class="login-card">
+        <div class="brand login-mobile-brand">
+          <img class="logo" src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2040%2040%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%231e3a8a%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%234338ca%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%2240%22%20height=%2240%22%20rx=%2211%22%20fill=%22url(%23g)%22/%3E%3Cpath%20d=%22M11%2013.5a3%203%200%200%201%203-3h12a3%203%200%200%201%203%203v9a3%203%200%200%201-3%203h-6.5L14%2030v-4.5a3%203%200%200%201-3-3z%22%20fill=%22none%22%20stroke=%22%23fff%22%20stroke-width=%222.2%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22m15.8%2018.2%202.9%202.9%205.5-5.6%22%20fill=%22none%22%20stroke=%22%2393c5fd%22%20stroke-width=%222.4%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3C/svg%3E" alt="">
+          <span class="brand-text">CampusResolve<small>Academic Query Resolution Portal</small></span>
+        </div>
+
+        <h2>Sign in</h2>
+        <p class="muted">Use your university email to continue.</p>
+
+        <form id="login-form" novalidate>
+          <label class="field">
+            <span class="field-label">Email address</span>
+            <input type="email" id="email" autocomplete="username" placeholder="name@campus.edu" required>
+          </label>
+          <label class="field">
+            <span class="field-label">Password</span>
+            <span class="password-wrap">
+              <input type="password" id="password" autocomplete="current-password" placeholder="Enter your password" required>
+              <button type="button" class="icon-btn" id="toggle-password" aria-label="Show password"></button>
+            </span>
+          </label>
+
+          <div class="form-alert" id="login-error" role="alert" hidden></div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg">Sign in</button>
+        </form>
+
+        <p class="auth-switch">New student? <a href="#/signup">Create an account</a></p>
+
+        <div class="divider"><span>Demo accounts</span></div>
+
+        <div class="demo-accounts">
+          <button type="button" class="demo-btn" data-demo="student">
+            <span class="demo-avatar">AM</span>
+            <span class="demo-text"><strong>Student</strong><small>student@campus.edu</small></span>
+            <span class="demo-pass">student123</span>
+          </button>
+          <button type="button" class="demo-btn" data-demo="admin">
+            <span class="demo-avatar demo-avatar-admin">A</span>
+            <span class="demo-text"><strong>Administrator</strong><small>admin@campus.edu</small></span>
+            <span class="demo-pass">admin123</span>
+          </button>
+        </div>
+        <p class="login-note">Click a demo account to fill in the form, then press Sign in. All data is stored only in this browser.</p>
+      </div>
+    </section>
+  </main>
+</template>
+
+<template id="tpl-signup">
+  <button type="button" class="icon-btn theme-btn theme-float" data-theme-toggle aria-label="Switch theme"></button>
+
+  <main class="login-layout">
+    <!-- Left: brand story -->
+    <section class="login-brand" aria-label="About CampusResolve">
+      <div class="login-brand-inner">
+        <div class="brand brand-light">
+          <img class="logo" src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2040%2040%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%231e3a8a%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%234338ca%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%2240%22%20height=%2240%22%20rx=%2211%22%20fill=%22url(%23g)%22/%3E%3Cpath%20d=%22M11%2013.5a3%203%200%200%201%203-3h12a3%203%200%200%201%203%203v9a3%203%200%200%201-3%203h-6.5L14%2030v-4.5a3%203%200%200%201-3-3z%22%20fill=%22none%22%20stroke=%22%23fff%22%20stroke-width=%222.2%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22m15.8%2018.2%202.9%202.9%205.5-5.6%22%20fill=%22none%22%20stroke=%22%2393c5fd%22%20stroke-width=%222.4%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3C/svg%3E" alt="">
+          <span class="brand-text">CampusResolve<small>Academic Query Resolution Portal</small></span>
+        </div>
+
+        <div class="login-pitch">
+          <span class="eyebrow">Student registration</span>
+          <h1>One account.<br><span>Every campus office.</span></h1>
+          <p>Create your student account once and raise queries to Academic Affairs, Examinations, Accounts, Hostel, IT Support and Student Welfare from the same place.</p>
+        </div>
+
+        <ul class="login-points">
+          <li><span>1</span>Register with your university details</li>
+          <li><span>2</span>Your name and reg. no. are filled in on every query</li>
+          <li><span>3</span>Only you and the administration can see your queries</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Right: sign-up form -->
+    <section class="login-panel">
+      <div class="login-card">
+        <div class="brand login-mobile-brand">
+          <img class="logo" src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2040%2040%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%231e3a8a%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%234338ca%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%2240%22%20height=%2240%22%20rx=%2211%22%20fill=%22url(%23g)%22/%3E%3Cpath%20d=%22M11%2013.5a3%203%200%200%201%203-3h12a3%203%200%200%201%203%203v9a3%203%200%200%201-3%203h-6.5L14%2030v-4.5a3%203%200%200%201-3-3z%22%20fill=%22none%22%20stroke=%22%23fff%22%20stroke-width=%222.2%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22m15.8%2018.2%202.9%202.9%205.5-5.6%22%20fill=%22none%22%20stroke=%22%2393c5fd%22%20stroke-width=%222.4%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3C/svg%3E" alt="">
+          <span class="brand-text">CampusResolve<small>Academic Query Resolution Portal</small></span>
+        </div>
+
+        <h2>Create your account</h2>
+        <p class="muted">Student accounts only. Administrator accounts are created by the university.</p>
+
+        <form id="signup-form" novalidate>
+          <label class="field">
+            <span class="field-label">Full name</span>
+            <input type="text" id="su-name" maxlength="60" autocomplete="name" placeholder="e.g. Rahul Verma">
+            <span class="field-error" data-error-for="name"></span>
+          </label>
+          <label class="field">
+            <span class="field-label">Registration number</span>
+            <input type="text" id="su-reg" maxlength="12" autocomplete="off" placeholder="e.g. CS2024015">
+            <span class="field-error" data-error-for="regNo"></span>
+          </label>
+          <label class="field">
+            <span class="field-label">Email address</span>
+            <input type="email" id="su-email" maxlength="80" autocomplete="email" placeholder="name@campus.edu">
+            <span class="field-error" data-error-for="email"></span>
+          </label>
+          <label class="field">
+            <span class="field-label">Password</span>
+            <span class="password-wrap">
+              <input type="password" id="su-password" maxlength="64" autocomplete="new-password" placeholder="At least 6 characters, letters and numbers">
+              <button type="button" class="icon-btn" id="toggle-signup-password" aria-label="Show password"></button>
+            </span>
+            <span class="strength" id="password-strength" data-score=""><i></i><i></i><i></i><i></i><span></span></span>
+            <span class="field-error" data-error-for="password"></span>
+          </label>
+          <label class="field">
+            <span class="field-label">Confirm password</span>
+            <input type="password" id="su-confirm" maxlength="64" autocomplete="new-password" placeholder="Type the password again">
+            <span class="field-error" data-error-for="confirm"></span>
+          </label>
+
+          <div class="form-alert" id="signup-error" role="alert" hidden></div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg">Create account</button>
+        </form>
+
+        <p class="auth-switch">Already have an account? <a href="#/index">Sign in</a></p>
+        <p class="login-note">Your account and queries are stored only in this browser, so you can sign in again on this device.</p>
+      </div>
+    </section>
+  </main>
+</template>
+
+<template id="tpl-student-dashboard">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content">
+        <div class="page-header">
+          <div>
+            <h1 id="greeting">Dashboard</h1>
+            <p class="muted" id="greeting-sub"></p>
+          </div>
+          <a class="btn btn-primary" href="#/submit-query">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            New query
+          </a>
+        </div>
+
+        <!-- Four live counters: total, pending, in progress, resolved -->
+        <section class="stat-grid stat-grid-4" id="student-stats" aria-label="Query summary"></section>
+
+        <div class="dash-grid">
+          <div class="dash-side">
+            <section class="card">
+              <div class="card-head">
+                <h2 class="card-title">Recent queries</h2>
+                <a class="link-btn" href="#/my-queries">View all</a>
+              </div>
+              <div class="query-list" id="recent-queries"></div>
+            </section>
+
+            <section class="card">
+              <h2 class="card-title">Recent activity on your queries</h2>
+              <div id="dash-activity"></div>
+            </section>
+          </div>
+
+          <div class="dash-side">
+            <section class="card progress-card">
+              <h2 class="card-title">Resolution progress</h2>
+              <div class="progress-figure"><strong id="resolution-rate">0%</strong><span>resolved</span></div>
+              <div class="progress-track"><span id="resolution-bar"></span></div>
+              <p class="muted small" id="resolution-text"></p>
+            </section>
+
+            <section class="card">
+              <div class="card-head">
+                <h2 class="card-title">Latest notifications</h2>
+                <a class="link-btn" href="#/notifications">See all</a>
+              </div>
+              <div class="notif-compact" id="dash-notifs"></div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-submit-query">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content">
+        <div class="page-header">
+          <div>
+            <h1>Submit a query</h1>
+            <p class="muted">Describe your concern once. We route it to the right department and keep you updated.</p>
+          </div>
+        </div>
+
+        <!-- Shown after a successful submission -->
+        <section class="card success-card" id="submit-success" hidden>
+          <span class="success-icon">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          </span>
+          <h2>Query submitted successfully</h2>
+          <p>Your query ID is</p>
+          <strong class="success-id" id="success-id"></strong>
+          <p class="muted">It has been sent to <strong id="success-dept"></strong>. You will get a notification whenever its status changes or the department replies.</p>
+          <div class="success-actions">
+            <a class="btn btn-primary" id="success-view" href="#/my-queries">Track this query</a>
+            <button class="btn btn-ghost" type="button" id="submit-another">Submit another query</button>
+          </div>
+        </section>
+
+        <div class="form-layout">
+          <section class="card" id="form-card">
+            <form id="query-form" novalidate>
+              <h2 class="form-section-title"><span>1</span>Your details</h2>
+              <div class="form-row">
+                <label class="field">
+                  <span class="field-label">Full name <em>*</em></span>
+                  <input type="text" id="f-name" maxlength="60" autocomplete="name">
+                  <span class="field-error" data-error-for="studentName"></span>
+                </label>
+                <label class="field">
+                  <span class="field-label">Registration number <em>*</em></span>
+                  <input type="text" id="f-reg" maxlength="12" placeholder="e.g. CS2023041">
+                  <span class="field-error" data-error-for="regNo"></span>
+                </label>
+              </div>
+
+              <h2 class="form-section-title"><span>2</span>About the query</h2>
+              <label class="field">
+                <span class="field-label">Query title <em>*</em> <small class="counter" id="title-count">0 / 100</small></span>
+                <input type="text" id="f-title" maxlength="100" placeholder="e.g. Fee receipt not generated after online payment">
+                <span class="field-error" data-error-for="title"></span>
+              </label>
+
+              <div class="form-row">
+                <label class="field">
+                  <span class="field-label">Category <em>*</em></span>
+                  <select id="f-category"></select>
+                  <span class="field-error" data-error-for="category"></span>
+                </label>
+                <label class="field">
+                  <span class="field-label">Department <em>*</em></span>
+                  <select id="f-department"></select>
+                  <span class="field-hint" id="dept-hint">Picked automatically from the category.</span>
+                  <span class="field-error" data-error-for="department"></span>
+                </label>
+              </div>
+
+              <fieldset class="field">
+                <legend class="field-label">Priority <em>*</em></legend>
+                <div class="segmented" id="priority-group">
+                  <label><input type="radio" name="priority" value="Low"><span><i class="p-dot p-low"></i>Low</span></label>
+                  <label><input type="radio" name="priority" value="Medium" checked><span><i class="p-dot p-medium"></i>Medium</span></label>
+                  <label><input type="radio" name="priority" value="High"><span><i class="p-dot p-high"></i>High</span></label>
+                  <label><input type="radio" name="priority" value="Urgent"><span><i class="p-dot p-urgent"></i>Urgent</span></label>
+                </div>
+                <span class="field-error" data-error-for="priority"></span>
+              </fieldset>
+
+              <label class="field">
+                <span class="field-label">Description <em>*</em> <small class="counter" id="desc-count">0 / 1500</small></span>
+                <textarea id="f-description" rows="6" maxlength="1500" placeholder="Explain what happened, when it happened and what you need. Include course codes, dates or transaction IDs if you have them."></textarea>
+                <span class="field-error" data-error-for="description"></span>
+              </label>
+
+              <h2 class="form-section-title"><span>3</span>Supporting document <small>(optional)</small></h2>
+              <div class="field">
+                <label class="drop-zone" id="drop-zone" for="f-file">
+                  <span class="drop-icon">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+                  </span>
+                  <span><strong>Click to upload</strong> or drag and drop a file</span>
+                  <small>PDF, JPG, PNG, DOC, DOCX or TXT · max 1 MB</small>
+                  <input type="file" id="f-file" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.txt">
+                </label>
+                <div class="file-chip" id="file-chip" hidden></div>
+                <span class="field-error" data-error-for="attachment"></span>
+              </div>
+
+              <div class="form-actions">
+                <button type="button" class="btn btn-ghost" id="reset-form-btn">Clear form</button>
+                <button type="submit" class="btn btn-primary btn-lg">Submit query</button>
+              </div>
+            </form>
+          </section>
+
+          <aside class="form-aside" id="submit-aside">
+            <section class="card">
+              <h2 class="card-title">What happens next</h2>
+              <ol class="next-steps">
+                <li><strong>You get a query ID</strong><span>Use it to track your query or mention it at any office.</span></li>
+                <li><strong>The department reviews it</strong><span>Status changes to In Progress once someone picks it up.</span></li>
+                <li><strong>You are notified</strong><span>Every reply and status change appears in your notifications.</span></li>
+                <li><strong>Resolved or reopened</strong><span>Not satisfied with the outcome? Reopen it with a reason.</span></li>
+              </ol>
+            </section>
+            <section class="card tip-card">
+              <h2 class="card-title">Tips for a faster answer</h2>
+              <ul class="tips">
+                <li>Use a clear title that says what is wrong.</li>
+                <li>Mention course codes, dates and amounts.</li>
+                <li>Attach a receipt or screenshot if you have one.</li>
+                <li>Choose Urgent only for deadline-critical issues.</li>
+              </ul>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-my-queries">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content">
+        <div class="page-header">
+          <div>
+            <h1>My queries</h1>
+            <p class="muted">Your complete query history. Open any query to see its tracker, replies and activity.</p>
+          </div>
+          <a class="btn btn-primary" href="#/submit-query">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            New query
+          </a>
+        </div>
+
+        <section class="card card-flush">
+          <div class="toolbar">
+            <label class="search-field">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input type="search" id="mq-search" placeholder="Search by ID, title, department…" aria-label="Search my queries">
+            </label>
+            <div class="filters">
+              <select id="mq-status" aria-label="Filter by status">
+                <option value="">All statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Resolved">Resolved</option>
+                <option value="Escalated">Escalated</option>
+              </select>
+              <select id="mq-category" aria-label="Filter by category"></select>
+              <select id="mq-priority" aria-label="Filter by priority"></select>
+              <select id="mq-sort" aria-label="Sort queries">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="updated">Recently updated</option>
+                <option value="priority">Highest priority</option>
+              </select>
+            </div>
+          </div>
+          <div class="toolbar-foot">
+            <span class="muted small" id="mq-count"></span>
+            <button class="link-btn" id="mq-clear" hidden>Clear filters</button>
+          </div>
+          <div class="table-wrap" id="mq-results"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-query-details">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content">
+        <!-- details.js builds this page from the query ID in the URL -->
+        <div id="details-root"></div>
+      </main>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-notifications">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content content-narrow">
+        <div class="page-header">
+          <div>
+            <h1>Notification center</h1>
+            <p class="muted" id="notif-summary"></p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-ghost" id="clear-all-btn">Clear all</button>
+            <button class="btn btn-secondary" id="mark-all-btn">Mark all as read</button>
+          </div>
+        </div>
+
+        <section class="card card-flush">
+          <div class="tabs tabs-bar" role="tablist">
+            <button class="tab active" data-notif-filter="all" role="tab">All<span id="tab-count-all">0</span></button>
+            <button class="tab" data-notif-filter="unread" role="tab">Unread<span id="tab-count-unread">0</span></button>
+          </div>
+          <div class="notif-list" id="notif-list"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-admin-dashboard">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content">
+        <div class="page-header">
+          <div>
+            <h1 id="admin-greeting">Admin dashboard</h1>
+            <p class="muted" id="admin-greeting-sub"></p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-ghost" id="reset-demo-btn">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+              Reset demo data
+            </button>
+            <a class="btn btn-primary" href="#/admin-queries">Manage queries</a>
+          </div>
+        </div>
+
+        <!-- Statistics calculated from the stored queries -->
+        <section class="stat-grid stat-grid-6" id="admin-stats" aria-label="Query statistics"></section>
+
+        <div class="chart-grid">
+          <section class="card">
+            <h2 class="card-title">Queries by status</h2>
+            <div id="chart-status"></div>
+          </section>
+          <section class="card">
+            <div class="card-head">
+              <h2 class="card-title">Submissions per day</h2>
+              <span class="muted small" id="trend-total"></span>
+            </div>
+            <div id="chart-trend"></div>
+          </section>
+        </div>
+
+        <!-- Newest queries and the urgent ones, each showing which department has it -->
+        <div class="chart-grid chart-grid-2">
+          <section class="card">
+            <div class="card-head">
+              <h2 class="card-title">Recent submissions</h2>
+              <a class="link-btn" href="#/admin-queries">View all</a>
+            </div>
+            <div class="query-list" id="recent-submissions"></div>
+          </section>
+          <section class="card">
+            <div class="card-head">
+              <h2 class="card-title">Needs attention</h2>
+              <a class="link-btn" href="#/admin-queries?status=Escalated">View escalated</a>
+            </div>
+            <div class="query-list" id="attention-list"></div>
+          </section>
+        </div>
+
+        <div class="chart-grid chart-grid-2">
+          <section class="card">
+            <h2 class="card-title">Queries by category</h2>
+            <div id="chart-category"></div>
+          </section>
+          <section class="card">
+            <h2 class="card-title">Open queries by priority</h2>
+            <div id="chart-priority"></div>
+            <p class="muted small chart-note">Escalated queries are raised to at least High priority automatically.</p>
+          </section>
+        </div>
+
+        <section class="card card-flush-table">
+          <div class="card-head">
+            <h2 class="card-title">Department workload</h2>
+            <span class="muted small">Click a department to see its queries</span>
+          </div>
+          <div class="table-wrap" id="chart-department"></div>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">Recent activity</h2>
+          <div id="admin-activity"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-admin-queries">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="content">
+        <div class="page-header">
+          <div>
+            <h1>All queries</h1>
+            <p class="muted">Every query from every student. Open a query to reply, assign a department or change its status.</p>
+          </div>
+          <button class="btn btn-secondary" id="aq-export">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+            Export CSV
+          </button>
+        </div>
+
+        <section class="card card-flush">
+          <div class="tabs tabs-bar" id="aq-tabs" role="tablist" aria-label="Filter by status"></div>
+          <div class="toolbar">
+            <label class="search-field">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input type="search" id="aq-search" placeholder="Search ID, title, student name or reg. no…" aria-label="Search all queries">
+            </label>
+            <div class="filters">
+              <select id="aq-category" aria-label="Filter by category"></select>
+              <select id="aq-department" aria-label="Filter by department"></select>
+              <select id="aq-priority" aria-label="Filter by priority"></select>
+              <select id="aq-sort" aria-label="Sort queries">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="updated">Recently updated</option>
+                <option value="priority">Highest priority</option>
+              </select>
+            </div>
+          </div>
+          <div class="toolbar-foot">
+            <span class="muted small" id="aq-count"></span>
+            <button class="link-btn" id="aq-clear" hidden>Clear filters</button>
+          </div>
+          <div class="table-wrap" id="aq-results"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+</template>
+</body>
+</html>
